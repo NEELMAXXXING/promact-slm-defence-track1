@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 fetch_pib_mod.py — Polite scraper for public, unclassified PIB Ministry of Defence
-press releases (https://pib.gov.in/newsite/pmreleases.aspx?mincode=33).
+press releases (https://pib.gov.in/newsite/pmreleases.aspx?mincode=33&reg=3&lang=1).
 
 Outputs:
   - data/raw/pib_mod/pib_mod_releases.jsonl : Cleaned release records (text, metadata)
   - data/raw/pib_mod/fetch_manifest.json    : Provenance log (URLs, dates, counts, exclusions)
 
 Usage (Windows PowerShell):
-  python scripts/fetch_pib_mod.py --max-releases 150 --months 12 --delay 1.5
+  python scripts/fetch_pib_mod.py --max-releases 150 --months 12 --min-words 100 --delay 1.5
 """
 
 from __future__ import annotations
@@ -22,7 +22,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -30,9 +29,9 @@ from requests.adapters import HTTPAdapter
 from tqdm import tqdm
 from urllib3.util.retry import Retry
 
-PIB_LISTING_URL = "https://pib.gov.in/newsite/pmreleases.aspx?mincode=33"
-PIB_RELEASE_CANONICAL = "https://pib.gov.in/PressReleasePage.aspx?PRID={prid}"
-PIB_RELEASE_IFRAME = "https://pib.gov.in/PressReleaseIframePage.aspx?PRID={prid}"
+PIB_LISTING_URL = "https://www.pib.gov.in/newsite/pmreleases.aspx?mincode=33&reg=3&lang=1"
+PIB_RELEASE_CONTENT = "https://www.pib.gov.in/newsite/erelcontent.aspx?relid={relid}"
+PIB_RELEASE_CANONICAL = "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid={relid}"
 
 # Strict safety/hygiene exclusion patterns (Track 1: Document Assistant only)
 EXCLUDED_SAFETY_PATTERNS = [
@@ -56,7 +55,7 @@ PIB_BOILERPLATE_REGEX = re.compile(
     r"^(\*{3,}|[A-Z]{2,5}/[A-Z]{2,5}(?:/[A-Z]{2,5})*|"
     r"Follow us on social media.*|"
     r"PIB Headquarters.*|"
-    r"\(Release ID:\s*\d+\)\s*Visitor Counter\s*:\s*\d+.*)$",
+    r"\(Release ID:\s*\d+\).*)$",
     re.IGNORECASE,
 )
 
@@ -94,32 +93,27 @@ def build_session() -> requests.Session:
     return session
 
 
-def extract_prids_from_html(html: str) -> list[str]:
-    """Extract unique PIB Press Release IDs (PRIDs) from listing HTML."""
-    prids: list[str] = []
+def extract_relids_from_html(html: str) -> list[str]:
+    """Extract unique PIB release IDs from listing HTML or ASP.NET callback responses."""
+    relids: list[str] = []
     seen: set[str] = set()
 
-    soup = BeautifulSoup(html, "lxml")
-    for tag in soup.find_all(["a", "li", "div"], href=True):
-        href = str(tag.get("href", ""))
-        for match in re.finditer(r"PRID=(\d+)", href, re.IGNORECASE):
-            prid = match.group(1)
-            if prid not in seen:
-                seen.add(prid)
-                prids.append(prid)
+    for pattern in (
+        r"Getrelease\((\d+)\)",
+        r"relid=(\d+)",
+        r"PRID=(\d+)",
+    ):
+        for match in re.finditer(pattern, html, re.IGNORECASE):
+            rid = match.group(1)
+            if rid not in seen:
+                seen.add(rid)
+                relids.append(rid)
 
-    # Fallback regex across raw HTML (handles onclick / script links)
-    for match in re.finditer(r"PRID=(\d+)", html, re.IGNORECASE):
-        prid = match.group(1)
-        if prid not in seen:
-            seen.add(prid)
-            prids.append(prid)
-
-    return prids
+    return relids
 
 
-def extract_aspnet_fields(soup: BeautifulSoup) -> dict[str, str]:
-    """Extract hidden ASP.NET form state inputs for month/year pagination."""
+def extract_aspnet_hidden(soup: BeautifulSoup) -> dict[str, str]:
+    """Extract hidden ASP.NET form inputs required for WebForm_DoCallback."""
     fields: dict[str, str] = {}
     for inp in soup.find_all("input", {"type": "hidden"}):
         name = inp.get("name")
@@ -128,62 +122,45 @@ def extract_aspnet_fields(soup: BeautifulSoup) -> dict[str, str]:
     return fields
 
 
-def find_date_dropdowns(soup: BeautifulSoup) -> tuple[str | None, str | None]:
-    """Locate month and year <select> element names on PIB listing pages."""
-    month_name = None
-    year_name = None
-    for sel in soup.find_all("select"):
-        name = sel.get("name") or sel.get("id") or ""
-        lower = name.lower()
-        if "month" in lower and not month_name:
-            month_name = sel.get("name")
-        elif "year" in lower and not year_name:
-            year_name = sel.get("name")
-    return month_name, year_name
-
-
-def discover_prids(
+def discover_relids(
     session: requests.Session,
     max_releases: int,
     months_back: int,
     delay: float,
 ) -> list[str]:
-    """Discover MoD PRIDs from the PIB listing page and recent month archives."""
+    """Discover MoD release IDs from PIB listing and monthly ASP.NET callbacks."""
     logger.info("Fetching PIB MoD listing page: %s", PIB_LISTING_URL)
     resp = session.get(PIB_LISTING_URL, timeout=25)
     resp.raise_for_status()
 
-    all_prids: list[str] = []
+    all_ids: list[str] = []
     seen: set[str] = set()
 
-    def _add_prids(prid_list: list[str]) -> int:
+    def _add_ids(id_list: list[str]) -> int:
         added = 0
-        for p in prid_list:
-            if p not in seen:
-                seen.add(p)
-                all_prids.append(p)
+        for rid in id_list:
+            if rid not in seen:
+                seen.add(rid)
+                all_ids.append(rid)
                 added += 1
         return added
 
-    initial_prids = extract_prids_from_html(resp.text)
-    _add_prids(initial_prids)
-    logger.info("Initial listing yielded %d PRIDs.", len(all_prids))
+    _add_ids(extract_relids_from_html(resp.text))
+    logger.info("Initial listing yielded %d release IDs.", len(all_ids))
 
-    if len(all_prids) >= max_releases or months_back <= 0:
-        return all_prids[:max_releases]
+    if len(all_ids) >= max_releases or months_back <= 0:
+        return all_ids[:max_releases]
 
     soup = BeautifulSoup(resp.text, "lxml")
-    month_field, year_field = find_date_dropdowns(soup)
-    if not (month_field and year_field):
-        logger.info("No ASP.NET month/year dropdowns detected; using initial PRIDs.")
-        return all_prids[:max_releases]
+    hidden_fields = extract_aspnet_hidden(soup)
+    min_id = (soup.select_one("#minID") or {}).get("value", "33")
+    smin_id = (soup.select_one("#sminID") or {}).get("value", "0")
 
     now = datetime.now()
     cur_year, cur_month = now.year, now.month
-    hidden_fields = extract_aspnet_fields(soup)
 
-    for offset in range(1, months_back + 1):
-        if len(all_prids) >= max_releases:
+    for offset in range(0, months_back + 1):
+        if len(all_ids) >= max_releases:
             break
         m = cur_month - offset
         y = cur_year
@@ -191,88 +168,66 @@ def discover_prids(
             m += 12
             y -= 1
 
+        # PIB WebForm_DoCallback signature: "1|<month>|<year>|<minID>|<sminID>"
         payload = dict(hidden_fields)
-        payload[month_field] = str(m)
-        payload[year_field] = str(y)
-        payload["__EVENTTARGET"] = month_field
-        payload["__EVENTARGUMENT"] = ""
+        payload["__CALLBACKID"] = "__Page"
+        payload["__CALLBACKPARAM"] = f"1|{m}|{y}|{min_id}|{smin_id}"
 
         time.sleep(delay + random.uniform(0.1, 0.4))
         try:
             post_resp = session.post(PIB_LISTING_URL, data=payload, timeout=25)
             post_resp.raise_for_status()
-            page_soup = BeautifulSoup(post_resp.text, "lxml")
-            new_hidden = extract_aspnet_fields(page_soup)
-            if new_hidden:
-                hidden_fields = new_hidden
-            month_prids = extract_prids_from_html(post_resp.text)
-            added = _add_prids(month_prids)
+            month_ids = extract_relids_from_html(post_resp.text)
+            added = _add_ids(month_ids)
             logger.info(
-                "Archive %04d-%02d: +%d new PRIDs (total %d).",
+                "Archive %04d-%02d: +%d new IDs (total %d).",
                 y,
                 m,
                 added,
-                len(all_prids),
+                len(all_ids),
             )
         except requests.RequestException as exc:
             logger.warning("Archive %04d-%02d request failed: %s", y, m, exc)
 
-    return all_prids[:max_releases]
+    return all_ids[:max_releases]
 
 
-def clean_release_html(html: str, prid: str) -> dict[str, Any] | None:
-    """Parse title, release date, and clean prose text from a PIB HTML page."""
+def clean_release_html(html: str, relid: str) -> dict[str, Any] | None:
+    """Parse title, release date, and clean prose text from erelcontent/PrintRelease HTML."""
     soup = BeautifulSoup(html, "lxml")
 
     for tag in soup(["script", "style", "noscript", "header", "footer", "nav"]):
         tag.decompose()
 
-    # Title extraction (PIB uses h2/h3 or div.ReleaseTitle / #Titleh2)
-    title = ""
-    for selector in [
-        "#Titleh2",
-        "h2.ReleaseTitle",
-        ".innner-page-main-about-us-content-right-part h2",
-        "h2",
-        "h3",
-    ]:
-        el = soup.select_one(selector)
-        if el and el.get_text(strip=True):
-            title = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-            if "ministry of defence" not in title.lower() or len(title) > 25:
+    # Release date extraction from div#ministry span or .ReleaseDateSubHeaddateTime
+    release_date = ""
+    ministry_div = soup.select_one("#ministry")
+    if ministry_div:
+        date_span = ministry_div.find("span")
+        if date_span:
+            release_date = re.sub(r"\s+", " ", date_span.get_text(" ", strip=True))
+    if not release_date:
+        for selector in (".ReleaseDateSubHeaddateTime", "#ReleaseDate", ".ReleaseDate"):
+            el = soup.select_one(selector)
+            if el and el.get_text(strip=True):
+                release_date = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
                 break
 
-    # Date extraction
-    release_date = ""
-    for selector in [
-        ".ReleaseDateSubHeaddateTime",
-        "#ReleaseDate",
-        ".ReleaseDate",
-    ]:
-        el = soup.select_one(selector)
-        if el and el.get_text(strip=True):
-            release_date = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-            break
-
-    # Body container extraction
-    body_container = None
-    for selector in [
-        "#PdfContent",
-        ".innner-page-main-about-us-content-right-part",
-        "#content",
-        "div.content-area",
-        "body",
-    ]:
-        candidate = soup.select_one(selector)
-        if candidate and len(candidate.get_text(strip=True)) > 150:
-            body_container = candidate
-            break
-
-    if body_container is None:
+    # Title & body extraction (erelcontent uses div.contentdiv)
+    content_div = soup.select_one("div.contentdiv") or soup.select_one("#PdfContent") or soup.body
+    if content_div is None:
         return None
 
+    title = ""
+    # In erelcontent.aspx, the first child div inside .contentdiv holds the headline
+    for child in content_div.find_all(["div", "h2", "h3"], recursive=False):
+        txt = re.sub(r"\s+", " ", child.get_text(" ", strip=True))
+        if txt and len(txt) < 250 and "ministry of defence" not in txt.lower():
+            title = txt
+            break
+
     paragraphs: list[str] = []
-    for block in body_container.find_all(["p", "li"]):
+    for block in content_div.find_all(["p", "li"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True)).strip()
         if not text:
             continue
@@ -284,9 +239,9 @@ def clean_release_html(html: str, prid: str) -> dict[str, Any] | None:
             continue
         paragraphs.append(text)
 
-    # Fallback if release uses <div> / <br> instead of <p>
+    # Fallback if release uses plain text / <br> inside divs instead of <p>
     if len(" ".join(paragraphs).split()) < 60:
-        raw_text = body_container.get_text("\n", strip=True)
+        raw_text = content_div.get_text("\n", strip=True)
         paragraphs = []
         for line in raw_text.splitlines():
             clean_line = re.sub(r"\s+", " ", line).strip()
@@ -304,11 +259,11 @@ def clean_release_html(html: str, prid: str) -> dict[str, Any] | None:
 
     word_count = len(full_text.split())
     return {
-        "prid": str(prid),
+        "relid": str(relid),
         "source_id": "SRC-03",
         "source_name": "PIB Ministry of Defence",
-        "url": PIB_RELEASE_CANONICAL.format(prid=prid),
-        "title": title or f"PIB MoD Release {prid}",
+        "url": PIB_RELEASE_CANONICAL.format(relid=relid),
+        "title": title or f"PIB MoD Release {relid}",
         "release_date": release_date,
         "text": full_text,
         "word_count": word_count,
@@ -317,15 +272,15 @@ def clean_release_html(html: str, prid: str) -> dict[str, Any] | None:
 
 
 def fetch_single_release(
-    session: requests.Session, prid: str
+    session: requests.Session, relid: str
 ) -> dict[str, Any] | None:
-    """Fetch a single PIB release (prefers clean Iframe page, falls back to canonical)."""
-    for template in (PIB_RELEASE_IFRAME, PIB_RELEASE_CANONICAL):
-        url = urljoin("https://pib.gov.in/", template.format(prid=prid))
+    """Fetch a single PIB release from erelcontent.aspx (falls back to PrintRelease.aspx)."""
+    for template in (PIB_RELEASE_CONTENT, PIB_RELEASE_CANONICAL):
+        url = template.format(relid=relid)
         try:
             resp = session.get(url, timeout=25)
-            if resp.status_code == 200 and len(resp.text) > 500:
-                parsed = clean_release_html(resp.text, prid)
+            if resp.status_code == 200 and len(resp.text) > 400:
+                parsed = clean_release_html(resp.text, relid)
                 if parsed and parsed["word_count"] >= 30:
                     return parsed
         except requests.RequestException:
@@ -333,8 +288,8 @@ def fetch_single_release(
     return None
 
 
-def load_existing_prids(jsonl_path: Path) -> set[str]:
-    """Load already-fetched PRIDs so runs are safely resumable."""
+def load_existing_relids(jsonl_path: Path) -> set[str]:
+    """Load already-fetched release IDs so runs are safely resumable."""
     existing: set[str] = set()
     if not jsonl_path.exists():
         return existing
@@ -345,8 +300,9 @@ def load_existing_prids(jsonl_path: Path) -> set[str]:
                 continue
             try:
                 rec = json.loads(line)
-                if "prid" in rec:
-                    existing.add(str(rec["prid"]))
+                rid = rec.get("relid") or rec.get("prid")
+                if rid:
+                    existing.add(str(rid))
             except json.JSONDecodeError:
                 continue
     return existing
@@ -366,13 +322,13 @@ def main() -> None:
         "--max-releases",
         type=int,
         default=150,
-        help="Maximum number of PRIDs to collect.",
+        help="Maximum number of release IDs to collect.",
     )
     parser.add_argument(
         "--months",
         type=int,
         default=12,
-        help="Number of past months to scan if listing has date dropdowns.",
+        help="Number of past months to scan via PIB ASP.NET callback.",
     )
     parser.add_argument(
         "--min-words",
@@ -392,39 +348,39 @@ def main() -> None:
     jsonl_path = args.out_dir / "pib_mod_releases.jsonl"
     manifest_path = args.out_dir / "fetch_manifest.json"
 
-    existing_prids = load_existing_prids(jsonl_path)
-    if existing_prids:
-        logger.info("Found %d existing PRIDs in %s; will resume.", len(existing_prids), jsonl_path)
+    existing_ids = load_existing_relids(jsonl_path)
+    if existing_ids:
+        logger.info("Found %d existing releases in %s; will resume.", len(existing_ids), jsonl_path)
 
     session = build_session()
-    prids = discover_prids(
+    relids = discover_relids(
         session=session,
         max_releases=args.max_releases,
         months_back=args.months,
         delay=args.delay,
     )
 
-    if not prids:
-        logger.error("No PRIDs discovered from %s. Check network or HTML structure.", PIB_LISTING_URL)
+    if not relids:
+        logger.error("No release IDs discovered from %s.", PIB_LISTING_URL)
         return
 
     saved_count = 0
     skipped_existing = 0
     skipped_short = 0
     excluded_safety: list[dict[str, str]] = []
-    failed_prids: list[str] = []
+    failed_ids: list[str] = []
     manifest_records: list[dict[str, Any]] = []
 
     with jsonl_path.open("a", encoding="utf-8") as out_fh:
-        for prid in tqdm(prids, desc="Fetching PIB MoD releases"):
-            if str(prid) in existing_prids:
+        for relid in tqdm(relids, desc="Fetching PIB MoD releases"):
+            if str(relid) in existing_ids:
                 skipped_existing += 1
                 continue
 
             time.sleep(args.delay + random.uniform(0.05, 0.35))
-            record = fetch_single_release(session, str(prid))
+            record = fetch_single_release(session, str(relid))
             if record is None:
-                failed_prids.append(str(prid))
+                failed_ids.append(str(relid))
                 continue
 
             # Safety hygiene screening
@@ -434,7 +390,7 @@ def main() -> None:
             if safety_match:
                 excluded_safety.append(
                     {
-                        "prid": str(prid),
+                        "relid": str(relid),
                         "url": record["url"],
                         "reason": f"Matched excluded pattern: {safety_match.group(0)}",
                     }
@@ -449,7 +405,7 @@ def main() -> None:
             saved_count += 1
             manifest_records.append(
                 {
-                    "prid": record["prid"],
+                    "relid": record["relid"],
                     "url": record["url"],
                     "title": record["title"],
                     "release_date": record["release_date"],
@@ -461,13 +417,13 @@ def main() -> None:
     manifest = {
         "source_url": PIB_LISTING_URL,
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "total_prids_discovered": len(prids),
+        "total_relids_discovered": len(relids),
         "new_releases_saved": saved_count,
         "skipped_existing": skipped_existing,
         "skipped_below_min_words": skipped_short,
         "excluded_safety_count": len(excluded_safety),
         "excluded_safety_details": excluded_safety,
-        "failed_prids": failed_prids,
+        "failed_ids": failed_ids,
         "newly_fetched_records": manifest_records,
     }
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -478,7 +434,7 @@ def main() -> None:
         skipped_existing,
         skipped_short,
         len(excluded_safety),
-        len(failed_prids),
+        len(failed_ids),
     )
     logger.info("Output JSONL: %s", jsonl_path)
     logger.info("Provenance manifest: %s", manifest_path)
