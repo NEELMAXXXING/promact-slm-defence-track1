@@ -1,0 +1,44 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Raw downloaded data (reproducible via scripts/fetch_pib_mod.py and manual MoD PDF placement)
+data/raw/*.pdf
+data/raw/*.PDF
+data/raw/pib_mod/*.html
+data/raw/pib_mod/*.jsonl
+data/raw/pib_mod/*.json
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model weights, checkpoints & caches (never commit large weights)
+models/
+outputs/
+checkpoints/
+adapters/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+huggingface_cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env

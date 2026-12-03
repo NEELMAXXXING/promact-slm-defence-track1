@@ -1,0 +1,36 @@
+# ==============================================================================
+# Promact Infotech SLM Assignment (Track 1: Defence & Public Sector)
+# Core dependencies for local data pipeline, evaluation, and offline CPU demo
+# ==============================================================================
+
+# --- Data Collection & HTML Parsing ---
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+lxml>=5.2.0
+tqdm>=4.66.0
+
+# --- PDF Cleaning & Table Extraction ---
+pymupdf>=1.24.0
+pdfplumber>=0.11.0
+
+# --- Dataset Hygiene, Deduplication & Contamination Checks ---
+datasketch>=1.6.4
+numpy>=1.26.0
+pandas>=2.2.0
+
+# --- Baselines & Evaluation Metrics ---
+scikit-learn>=1.4.0
+rouge-score>=0.1.2
+nltk>=3.8.1
+
+# --- Local Model Inference & Offline Demo ---
+torch>=2.3.0
+transformers>=4.45.0
+accelerate>=0.34.0
+peft>=0.13.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
+gradio>=4.44.0
+
+# Note: Training & 4-bit/8-bit GPU quantization (bitsandbytes, trl) run in
+# notebooks/train_and_benchmark_colab.ipynb on Google Colab / Kaggle T4 GPU.
