@@ -1,0 +1,26 @@
+{
+  "total_pdfs_processed": 2,
+  "total_pages_kept": 984,
+  "per_document_stats": [
+    {
+      "file": "data\\raw\\DAP2020.pdf",
+      "doc_id": "DAP2020",
+      "total_pages": 720,
+      "kept_pages": 684,
+      "skipped_blank_or_toc": 35,
+      "margin_blocks_stripped": 622,
+      "tables_preserved": 140,
+      "safety_excluded_pages": 1
+    },
+    {
+      "file": "data\\raw\\MoD_Annual_Report_2025-26.pdf",
+      "doc_id": "MOD_AR_2025_26",
+      "total_pages": 336,
+      "kept_pages": 300,
+      "skipped_blank_or_toc": 31,
+      "margin_blocks_stripped": 1119,
+      "tables_preserved": 66,
+      "safety_excluded_pages": 5
+    }
+  ]
+}

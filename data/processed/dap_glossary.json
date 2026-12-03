@@ -1,0 +1,412 @@
+{
+  "QR": {
+    "expansion": "Qualitative Requirements",
+    "meaning": "Technical and operational performance parameters specified by the Armed Forces for procuring equipment.",
+    "is_ambiguous": true
+  },
+  "ToT": {
+    "expansion": "Transfer of Technology",
+    "meaning": "Structured transfer of manufacturing know-how, design data, and technical documentation to an Indian entity.",
+    "is_ambiguous": true
+  },
+  "L1": {
+    "expansion": "Lowest Bidder",
+    "meaning": "The technically compliant vendor quoting the lowest commercial price in competitive defence tendering.",
+    "is_ambiguous": true
+  },
+  "AoN": {
+    "expansion": "Acceptance of Necessity",
+    "meaning": "Formal approval by the Defence Acquisition Council or competent authority validating operational need and acquisition category.",
+    "is_ambiguous": true
+  },
+  "CNC": {
+    "expansion": "Contract Negotiation Committee",
+    "meaning": "Multi-disciplinary MoD committee tasked with negotiating commercial terms and reasonable price with the selected vendor.",
+    "is_ambiguous": true
+  },
+  "IC": {
+    "expansion": "Indigenous Content",
+    "meaning": "Percentage of total contract value sourced from Indian design, manufacturing, and domestic supply chains under DAP 2020.",
+    "is_ambiguous": true
+  },
+  "FET": {
+    "expansion": "Field Evaluation Trials",
+    "meaning": "Physical operational testing of shortlisted vendor equipment by user Services across representative terrain and weather conditions.",
+    "is_ambiguous": true
+  },
+  "TEC": {
+    "expansion": "Technical Evaluation Committee",
+    "meaning": "Expert committee that evaluates vendor technical bids for compliance against RFP and Qualitative Requirements.",
+    "is_ambiguous": true
+  },
+  "CFA": {
+    "expansion": "Competent Financial Authority",
+    "meaning": "Designated government or military authority empowered to sanction defence capital or revenue expenditure up to prescribed limits.",
+    "is_ambiguous": true
+  },
+  "PNC": {
+    "expansion": "Price Negotiation Committee",
+    "meaning": "Committee constituted to negotiate fair and reasonable pricing in single-vendor or nominated defence procurement cases.",
+    "is_ambiguous": true
+  },
+  "CCS": {
+    "expansion": "Cabinet Committee on Security",
+    "meaning": "Apex Union Cabinet body chaired by the Prime Minister that approves high-value capital defence acquisitions.",
+    "is_ambiguous": true
+  },
+  "DMA": {
+    "expansion": "Department of Military Affairs",
+    "meaning": "Department within the Ministry of Defence headed by the Chief of Defence Staff overseeing the Armed Forces and jointness.",
+    "is_ambiguous": true
+  },
+  "DDP": {
+    "expansion": "Department of Defence Production",
+    "meaning": "Department within the Ministry of Defence responsible for indigenous defence manufacturing, DPSUs, and defence exports.",
+    "is_ambiguous": true
+  },
+  "SOC": {
+    "expansion": "Statement of Case",
+    "meaning": "Formal justification document prepared by Service Headquarters seeking categorisation and Acceptance of Necessity.",
+    "is_ambiguous": true
+  },
+  "DAC": {
+    "expansion": "Defence Acquisition Council",
+    "meaning": "Apex decision-making body in the Ministry of Defence chaired by Raksha Mantri for capital acquisition policy and AoN.",
+    "is_ambiguous": true
+  },
+  "ATP": {
+    "expansion": "Acceptance Test Procedure",
+    "meaning": "Agreed technical test protocol used to verify that delivered defence equipment meets contractual specifications.",
+    "is_ambiguous": true
+  },
+  "MET": {
+    "expansion": "Maintainability Evaluation Trial",
+    "meaning": "Trial conducted by maintenance agencies to assess ease of repair, spares access, and field serviceability.",
+    "is_ambiguous": true
+  },
+  "CDS": {
+    "expansion": "Chief of Defence Staff",
+    "meaning": "Four-star officer heading the Department of Military Affairs and serving as Principal Military Adviser to Raksha Mantri.",
+    "is_ambiguous": true
+  },
+  "CAS": {
+    "expansion": "Chief of the Air Staff",
+    "meaning": "Professional head and operational commander of the Indian Air Force.",
+    "is_ambiguous": true
+  },
+  "CNS": {
+    "expansion": "Chief of the Naval Staff",
+    "meaning": "Professional head and operational commander of the Indian Navy.",
+    "is_ambiguous": true
+  },
+  "IDS": {
+    "expansion": "Integrated Defence Staff",
+    "meaning": "Tri-service headquarters supporting the Chief of Defence Staff in joint planning, capability development, and procurement.",
+    "is_ambiguous": true
+  },
+  "HAL": {
+    "expansion": "Hindustan Aeronautics Limited",
+    "meaning": "Navratna Defence Public Sector Undertaking specializing in design, manufacture, and overhaul of aircraft and helicopters.",
+    "is_ambiguous": true
+  },
+  "MDL": {
+    "expansion": "Mazagon Dock Shipbuilders Limited",
+    "meaning": "Defence Public Sector shipyard in Mumbai constructing naval warships and submarines for the Indian Navy.",
+    "is_ambiguous": true
+  },
+  "GSL": {
+    "expansion": "Goa Shipyard Limited",
+    "meaning": "Defence Public Sector shipyard building offshore patrol vessels, fast patrol crafts, and naval ships.",
+    "is_ambiguous": true
+  },
+  "HSL": {
+    "expansion": "Hindustan Shipyard Limited",
+    "meaning": "Public sector shipyard in Visakhapatnam constructing fleet support ships and naval vessels under MoD.",
+    "is_ambiguous": true
+  },
+  "BRO": {
+    "expansion": "Border Roads Organisation",
+    "meaning": "MoD engineering organization constructing and maintaining strategic roads, bridges, and tunnels in border regions.",
+    "is_ambiguous": true
+  },
+  "NCC": {
+    "expansion": "National Cadet Corps",
+    "meaning": "Youth development and tri-service cadet organization functioning under the Ministry of Defence.",
+    "is_ambiguous": true
+  },
+  "SAR": {
+    "expansion": "Search and Rescue",
+    "meaning": "Maritime and aerial distress response operations conducted by the Indian Coast Guard and Armed Forces.",
+    "is_ambiguous": true
+  },
+  "OPV": {
+    "expansion": "Offshore Patrol Vessel",
+    "meaning": "Long-range surface ship operated by the Indian Coast Guard and Navy for maritime surveillance and coastal security.",
+    "is_ambiguous": true
+  },
+  "LCA": {
+    "expansion": "Light Combat Aircraft",
+    "meaning": "Indigenous single-engine multi-role fighter programme (Tejas) developed by ADA and manufactured by HAL.",
+    "is_ambiguous": true
+  },
+  "FTP": {
+    "expansion": "Fast Track Procedure",
+    "meaning": "Expedited capital procurement procedure under DAP 2020 to meet urgent operational requirements within compressed timelines.",
+    "is_ambiguous": true
+  },
+  "EMD": {
+    "expansion": "Earnest Money Deposit",
+    "meaning": "Bid security furnished by vendors participating in a defence tender as assurance of bid validity.",
+    "is_ambiguous": true
+  },
+  "PA": {
+    "expansion": "Production Agency",
+    "meaning": "Indian public or private industrial entity nominated or selected to manufacture systems developed by DRDO or under Make.",
+    "is_ambiguous": true
+  },
+  "IP": {
+    "expansion": "Integrity Pact",
+    "meaning": "Binding anti-corruption agreement signed between MoD and bidders for high-value defence procurement contracts.",
+    "is_ambiguous": true
+  },
+  "QA": {
+    "expansion": "Quality Assurance",
+    "meaning": "Inspection and verification processes overseen by DGQA, DGAQA, or DGNAI to certify equipment conformity.",
+    "is_ambiguous": true
+  },
+  "AMC": {
+    "expansion": "Annual Maintenance Contract",
+    "meaning": "Post-warranty service agreement covering routine preventive maintenance and support for procured equipment.",
+    "is_ambiguous": true
+  },
+  "ESP": {
+    "expansion": "Engineering Support Package",
+    "meaning": "Comprehensive spares, test equipment, documentation, and training package supporting equipment throughout its service life.",
+    "is_ambiguous": true
+  },
+  "MRO": {
+    "expansion": "Maintenance, Repair and Overhaul",
+    "meaning": "Depot and base-level lifecycle servicing capabilities for aircraft, vessels, and military systems.",
+    "is_ambiguous": true
+  },
+  "CAT": {
+    "expansion": "Category",
+    "meaning": "Procurement classification under DAP 2020 (such as Buy Indian-IDDM, Buy Indian, or Make) governing sourcing and IC rules.",
+    "is_ambiguous": true
+  },
+  "BEL": {
+    "expansion": "Bharat Electronics Limited",
+    "meaning": "Navratna Defence Public Sector Undertaking manufacturing defence electronics, radars, and communication systems.",
+    "is_ambiguous": true
+  },
+  "LC": {
+    "expansion": "Letter of Credit",
+    "meaning": "Bank-backed payment instrument used in defence contracts to release staged payments upon milestone verification.",
+    "is_ambiguous": true
+  },
+  "GSQR": {
+    "expansion": "General Staff Qualitative Requirements",
+    "meaning": "Formal statement of desired technical and operational characteristics prepared by Army HQ for a new weapon or system.",
+    "is_ambiguous": false
+  },
+  "PSQR": {
+    "expansion": "Preliminary Staff Qualitative Requirements",
+    "meaning": "Broad initial operational and technical parameters issued prior to RFI and detailed GSQR formulation.",
+    "is_ambiguous": false
+  },
+  "JSQR": {
+    "expansion": "Joint Staff Qualitative Requirements",
+    "meaning": "Harmonized technical and operational requirements formulated for equipment common to multiple Armed Forces.",
+    "is_ambiguous": false
+  },
+  "IDDM": {
+    "expansion": "Indigenously Designed, Developed and Manufactured",
+    "meaning": "Highest priority DAP 2020 acquisition category requiring Indian-owned IP design and minimum 50% indigenous content.",
+    "is_ambiguous": false
+  },
+  "RFI": {
+    "expansion": "Request for Information",
+    "meaning": "Pre-procurement market survey issued by MoD to assess vendor capabilities and finalize realistic Qualitative Requirements.",
+    "is_ambiguous": false
+  },
+  "RFP": {
+    "expansion": "Request for Proposal",
+    "meaning": "Formal solicitation document inviting technical and commercial bids from shortlisted or eligible vendors.",
+    "is_ambiguous": false
+  },
+  "EoI": {
+    "expansion": "Expression of Interest",
+    "meaning": "Public invitation issued to Indian industry to participate in Make-I, Make-II, or Strategic Partnership development programmes.",
+    "is_ambiguous": false
+  },
+  "NCNC": {
+    "expansion": "No Cost No Commitment",
+    "meaning": "Trial arrangement in which vendors provide equipment for field evaluation without financial obligation to MoD.",
+    "is_ambiguous": false
+  },
+  "DPSU": {
+    "expansion": "Defence Public Sector Undertaking",
+    "meaning": "State-owned defence enterprise operating under the Department of Defence Production.",
+    "is_ambiguous": false
+  },
+  "DRDO": {
+    "expansion": "Defence Research and Development Organisation",
+    "meaning": "Premier R&D agency of the Ministry of Defence developing indigenous technologies and platforms for the Armed Forces.",
+    "is_ambiguous": false
+  },
+  "DGQA": {
+    "expansion": "Directorate General of Quality Assurance",
+    "meaning": "MoD organization responsible for quality assurance of land and naval stores and equipment.",
+    "is_ambiguous": false
+  },
+  "DGAQA": {
+    "expansion": "Directorate General of Aeronautical Quality Assurance",
+    "meaning": "MoD regulatory authority responsible for quality assurance and airworthiness certification of military airborne stores.",
+    "is_ambiguous": false
+  },
+  "DGNAI": {
+    "expansion": "Directorate General Naval Armament Inspectorate",
+    "meaning": "Indian Navy authority overseeing quality assurance and lifecycle safety of naval armament stores.",
+    "is_ambiguous": false
+  },
+  "DPB": {
+    "expansion": "Defence Procurement Board",
+    "meaning": "Chaired by the Defence Secretary to scrutinize acquisition proposals and monitor procurement progress before DAC approval.",
+    "is_ambiguous": false
+  },
+  "SHQ": {
+    "expansion": "Service Headquarters",
+    "meaning": "Headquarters of the Indian Army, Indian Navy, Indian Air Force, or Coast Guard initiating acquisition cases.",
+    "is_ambiguous": false
+  },
+  "SPB": {
+    "expansion": "Services Procurement Board",
+    "meaning": "Procurement board empowered to evaluate and approve capital acquisition proposals within delegated financial powers.",
+    "is_ambiguous": false
+  },
+  "OEM": {
+    "expansion": "Original Equipment Manufacturer",
+    "meaning": "Primary company that designs and manufactures an original defence platform, subsystem, or component.",
+    "is_ambiguous": false
+  },
+  "DAP": {
+    "expansion": "Defence Acquisition Procedure",
+    "meaning": "Ministry of Defence policy manual governing capital acquisition of defence equipment and indigenous capability building.",
+    "is_ambiguous": false
+  },
+  "MoD": {
+    "expansion": "Ministry of Defence",
+    "meaning": "Union Ministry responsible for national defence policy, Armed Forces administration, and defence production.",
+    "is_ambiguous": false
+  },
+  "ICG": {
+    "expansion": "Indian Coast Guard",
+    "meaning": "Armed Force under the Ministry of Defence responsible for maritime law enforcement, search and rescue, and coastal security.",
+    "is_ambiguous": false
+  },
+  "COAS": {
+    "expansion": "Chief of the Army Staff",
+    "meaning": "Four-star general serving as the professional head of the Indian Army.",
+    "is_ambiguous": false
+  },
+  "CAMC": {
+    "expansion": "Comprehensive Annual Maintenance Contract",
+    "meaning": "Lifecycle maintenance contract including both preventive servicing and replacement spares at fixed annual cost.",
+    "is_ambiguous": false
+  },
+  "IPBG": {
+    "expansion": "Integrity Pact Bank Guarantee",
+    "meaning": "Financial guarantee submitted by bidders alongside the Pre-Contract Integrity Pact to deter procurement malpractice.",
+    "is_ambiguous": false
+  },
+  "PCIP": {
+    "expansion": "Pre Contract Integrity Pact",
+    "meaning": "Formal integrity pact executed before contract award in MoD tenders exceeding specified value thresholds.",
+    "is_ambiguous": false
+  },
+  "M-ToT": {
+    "expansion": "Maintenance Transfer of Technology",
+    "meaning": "Transfer of repair, overhaul, and lifecycle maintenance know-how from an OEM to an Indian maintenance agency.",
+    "is_ambiguous": false
+  },
+  "MRLS": {
+    "expansion": "Manufacturer Recommended List of Spares",
+    "meaning": "Itemized spare parts list recommended by the OEM for maintaining equipment over a defined operating period.",
+    "is_ambiguous": false
+  },
+  "LRU": {
+    "expansion": "Line Replaceable Unit",
+    "meaning": "Modular equipment sub-assembly designed for rapid replacement at field or flight-line level.",
+    "is_ambiguous": false
+  },
+  "SRU": {
+    "expansion": "Shop Replaceable Unit",
+    "meaning": "Internal electronic or mechanical circuit module repaired or replaced at depot or workshop level.",
+    "is_ambiguous": false
+  },
+  "EPP": {
+    "expansion": "Enhanced Performance Parameters",
+    "meaning": "Desirable performance features beyond Essential Parameters that earn credit during evaluation under DAP 2020.",
+    "is_ambiguous": false
+  },
+  "CKD": {
+    "expansion": "Completely Knocked Down",
+    "meaning": "Kit of unassembled components imported or supplied for full local assembly and testing in India.",
+    "is_ambiguous": false
+  },
+  "SKD": {
+    "expansion": "Semi Knocked Down",
+    "meaning": "Partially assembled equipment sub-assemblies supplied for final integration in India.",
+    "is_ambiguous": false
+  },
+  "OTE": {
+    "expansion": "Open Tender Enquiry",
+    "meaning": "Competitive tendering method open to all eligible domestic or global vendors meeting RFP criteria.",
+    "is_ambiguous": false
+  },
+  "iDEX": {
+    "expansion": "Innovations for Defence Excellence",
+    "meaning": "MoD flagship framework funding startups, MSMEs, and innovators to co-develop defence technologies.",
+    "is_ambiguous": false
+  },
+  "GRSE": {
+    "expansion": "Garden Reach Shipbuilders & Engineers",
+    "meaning": "Defence Public Sector shipyard in Kolkata building warships, patrol vessels, and modular bridges.",
+    "is_ambiguous": false
+  },
+  "BDL": {
+    "expansion": "Bharat Dynamics Limited",
+    "meaning": "Defence Public Sector Undertaking manufacturing guided weapon systems and underwater equipment in India.",
+    "is_ambiguous": false
+  },
+  "LCH": {
+    "expansion": "Light Combat Helicopter",
+    "meaning": "Indigenous twin-engine multi-role combat helicopter (Prachand) designed by HAL for high-altitude operations.",
+    "is_ambiguous": false
+  },
+  "PMU": {
+    "expansion": "Project Management Unit",
+    "meaning": "Dedicated MoD monitoring unit tracking timelines and milestones of capital acquisition cases.",
+    "is_ambiguous": false
+  },
+  "SCAP": {
+    "expansion": "Services Capital Acquisition Plan",
+    "meaning": "Five-year rolling capital procurement plan consolidating prioritized Armed Forces acquisition schemes.",
+    "is_ambiguous": false
+  },
+  "LTIPP": {
+    "expansion": "Long Term Integrated Perspective Plan",
+    "meaning": "Fifteen-year capability roadmap guiding long-term modernization and defence industrial planning.",
+    "is_ambiguous": false
+  },
+  "MSME": {
+    "expansion": "Micro, Small and Medium Enterprises",
+    "meaning": "Domestic industrial enterprises eligible for dedicated procurement reservations and Make-II/iDEX incentives.",
+    "is_ambiguous": false
+  },
+  "GOCO": {
+    "expansion": "Government Owned Contractor Operated",
+    "meaning": "Operating model where government-owned defence assets or workshops are managed by private industry partners.",
+    "is_ambiguous": false
+  }
+}

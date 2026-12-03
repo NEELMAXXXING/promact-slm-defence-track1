@@ -1,0 +1,62 @@
+{
+  "zero_contamination_passed": true,
+  "invariants": {
+    "test_total": 100,
+    "task1_count": 50,
+    "task1_ambiguous_count": 30,
+    "task2_count": 50,
+    "task2_source_word_min": 520,
+    "task2_source_word_max": 1303,
+    "task2_ref_summary_max_words": 115,
+    "refusal_test_count": 25,
+    "all_invariants_passed": true
+  },
+  "internal_dedup": {
+    "train": {
+      "split": "train",
+      "count": 624,
+      "internal_exact_duplicates": 0,
+      "internal_minhash_near_duplicates_ge_0.80": 0,
+      "examples": []
+    },
+    "test_100": {
+      "split": "test_100",
+      "count": 100,
+      "internal_exact_duplicates": 0,
+      "internal_minhash_near_duplicates_ge_0.80": 0,
+      "examples": []
+    }
+  },
+  "cross_contamination": {
+    "train_vs_test_100": {
+      "eval_split": "test_100",
+      "eval_count": 100,
+      "exact_matches": 0,
+      "ngram_8_overlaps": 0,
+      "ngram_13_overlaps": 0,
+      "minhash_jaccard_ge_0.50": 0,
+      "minhash_jaccard_ge_0.80": 0,
+      "details": {
+        "exact": [],
+        "ngram8": [],
+        "ngram13": [],
+        "minhash_ge_0.50": []
+      }
+    },
+    "train_vs_refusal_test_25": {
+      "eval_split": "refusal_test_25",
+      "eval_count": 25,
+      "exact_matches": 0,
+      "ngram_8_overlaps": 0,
+      "ngram_13_overlaps": 0,
+      "minhash_jaccard_ge_0.50": 0,
+      "minhash_jaccard_ge_0.80": 0,
+      "details": {
+        "exact": [],
+        "ngram8": [],
+        "ngram13": [],
+        "minhash_ge_0.50": []
+      }
+    }
+  }
+}

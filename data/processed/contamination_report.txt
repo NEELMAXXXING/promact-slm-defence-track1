@@ -1,0 +1,26 @@
+=== CONTAMINATION & HYGIENE VERIFICATION REPORT ===
+Train records             : 624
+Test_100 records          : 100 (Task1=50, Ambig=30, Task2=50)
+Task 2 source words       : [520, 1303]
+Task 2 max ref summary wc : 115
+Refusal_25 records        : 25
+Invariants Passed         : True
+
+--- Internal Deduplication ---
+Train exact/MinHash(>=0.8): 0 / 0
+Test  exact/MinHash(>=0.8): 0 / 0
+
+--- Train vs Test_100 Overlap ---
+Exact matches             : 0
+8-gram overlaps           : 0
+13-gram overlaps          : 0
+MinHash Jaccard >= 0.50   : 0
+MinHash Jaccard >= 0.80   : 0
+
+--- Train vs Refusal_25 Overlap ---
+Exact matches             : 0
+8-gram overlaps           : 0
+13-gram overlaps          : 0
+MinHash Jaccard >= 0.50   : 0
+
+OVERALL ZERO CONTAMINATION: PASS
