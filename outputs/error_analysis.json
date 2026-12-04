@@ -1,0 +1,124 @@
+{
+  "counts": {
+    "ft4_t1_failures": 8,
+    "ft8_t1_failures": 11,
+    "ft4_t2_hallucinations": 4,
+    "ft8_t2_hallucinations": 3,
+    "ft4_t2_length_violations": 6,
+    "ft8_t2_length_violations": 12,
+    "ft4_refusal_failures": 0,
+    "ft8_refusal_failures": 0
+  },
+  "five_concrete_failures": [
+    {
+      "case_num": 1,
+      "model": "Fine-Tuned 4-bit NF4",
+      "failure_type": "Task 1 — Ambiguous Acronym Expansion Error",
+      "id": "test_t1_007",
+      "acronym": "FTP",
+      "context_snippet": "The acquisition under FTP can be categorised as under: - (a) Procurement of equipment already inducted into Service. (b) Procurement of new equipment. (c) Procurement of weapon systems/platforms, which are/were in service in a foreign country and available for transfer/lease or sale (ex-stock or fresh production).",
+      "expected": "Fast Track Procedure",
+      "predicted": "Expansion: First Factory Test\nMeaning: Physical operational testing of equipment prior to induction into active service.",
+      "root_cause": "Competing domain/lexical phrasing or rare acronym context caused near-miss or wrong expansion."
+    },
+    {
+      "case_num": 2,
+      "model": "Fine-Tuned 4-bit NF4",
+      "failure_type": "Task 1 — Acronym Exact-Match Mismatch / Paraphrase Drift",
+      "id": "test_t1_023",
+      "acronym": "MET",
+      "context_snippet": "Commercially Off-The-Shelf (COTS) equipment, meeting requisite IS/BIS or equivalent certifications, may be accepted on the basis of vendor certification without conduct of Technical, EMI-EMC and MET.",
+      "expected": "Maintainability Evaluation Trial",
+      "predicted": "Expansion: Maintenance Engineering Training and Documentation\nMeaning: Technical training and documentation centers supporting maintenance engineers and repair personnel across the Armed Forces.",
+      "root_cause": "Model generated a semantically adjacent phrase or slightly altered official wording rather than exact DAP expansion."
+    },
+    {
+      "case_num": 3,
+      "model": "Fine-Tuned 8-bit",
+      "failure_type": "Task 1 — 8-bit Quantization / Context Disambiguation Miss",
+      "id": "test_t1_006",
+      "acronym": "CFA",
+      "context_snippet": "In such cases, based on the CFA approval, the work on shipbuilding, viz., ordering of equipment and material and development of detailed/ production design etc, and commencement of construction can start.",
+      "expected": "Competent Financial Authority",
+      "predicted": "Expansion: Committee of Finance Advisers\nMeaning: Chaired by the Defence Secretary to scrutinize acquisition proposals for reasonableness and recommend approval to Raksha Mantri.",
+      "root_cause": "8-bit outlier sensitivity or limited acronym frequency in train.jsonl led to expansion drift."
+    },
+    {
+      "case_num": 4,
+      "model": "Fine-Tuned 4-bit NF4",
+      "failure_type": "Task 2 — Unsupported Fact / Hallucination",
+      "id": "test_t2_012",
+      "doc_id": "MOD_AR_2025_26",
+      "rouge_l": 0.0936,
+      "word_count": 132,
+      "hallucination_reasons": [
+        "unsupported_number:1500",
+        "unsupported_acronym:IDG",
+        "unsupported_entity:Air Staff",
+        "unsupported_entity:Army Staff",
+        "unsupported_entity:Central Secretariat",
+        "unsupported_entity:Naval Staff",
+        "unsupported_entity:State Governments",
+        "unsupported_entity:Union Territories",
+        "low_sentence_grounding(sent=0.17,doc=0.38)",
+        "low_sentence_grounding(sent=0.18,doc=0.36)",
+        "low_sentence_grounding(sent=0.12,doc=0.18)",
+        "low_sentence_grounding(sent=0.14,doc=0.14)"
+      ],
+      "predicted_excerpt": "The Hon'ble Raksha Mantri laid the foundation stone of the new NCC Headquarters at Pune on 14th August, 2025. The inauguration ceremony was graced by the Chief of the Army Staff, the Chief of the Naval Staff, the Chief of the Air Staff, the Chief of the IDG, the President of the Confederation of Indian Industry, distinguished military personnel, di",
+      "root_cause": "Model introduced a number, acronym, or paraphrased claim not explicitly grounded in the source passage."
+    },
+    {
+      "case_num": 5,
+      "model": "Fine-Tuned 8-bit",
+      "failure_type": "UNFIXED FAILURE MODE — Summary Length SLA Violation (>120 words) / Paraphrase Drift",
+      "id": "test_t2_001",
+      "doc_id": "PIB_MOD",
+      "rouge_l": 0.6827,
+      "word_count": 137,
+      "within_120_words": false,
+      "hallucination_reasons": [],
+      "predicted_excerpt": "\"The defence forces have been handed both freedom and resources to respond decisively to threats, including striking adversaries inside their own territory,\" Raksha Mantri Shri Rajnath Singh said at an event in New Delhi on September 07, 2026. He stated that efforts were made by the adversary to undermine India's security by all ill means including",
+      "root_cause": "Autoregressive SFT without explicit length-token conditioning or DPO length penalty overshoots the 120-word budget on dense 1,000+ word reports (24% of 8-bit and 12% of 4-bit summaries exceeded 120 words)."
+    }
+  ],
+  "cpu_fp32_sample_note": [
+    {
+      "id": "test_t1_001",
+      "task": "task1_acronym",
+      "text": "Expansion: Acceptance Test Procedure\nMeaning: Procedural tests conducted by user services to validate equipment functionality before induction.",
+      "prompt_tokens": 178,
+      "generated_tokens": 26,
+      "latency_sec": 14.687,
+      "tokens_per_sec": 1.77,
+      "pred_expansion_norm": "acceptance test procedure",
+      "gold_expansion_norm": "acceptance test procedure",
+      "exact_match": true
+    },
+    {
+      "id": "test_t1_002",
+      "task": "task1_acronym",
+      "text": "Expansion: Indigenous Content\nMeaning: Percentage of total contract value sourced from Indian design, manufacturing, and domestic supply chains under DAP 2020.",
+      "prompt_tokens": 186,
+      "generated_tokens": 34,
+      "latency_sec": 23.043,
+      "tokens_per_sec": 1.48,
+      "pred_expansion_norm": "indigenous content",
+      "gold_expansion_norm": "indigenous content",
+      "exact_match": true
+    },
+    {
+      "id": "test_t1_003",
+      "task": "task1_acronym",
+      "text": "Expansion: Lowest Bid Price\nMeaning: Open market evaluation of shortlisted vendor bids for final selection before L1 qualification.",
+      "prompt_tokens": 194,
+      "generated_tokens": 26,
+      "latency_sec": 12.033,
+      "tokens_per_sec": 2.16,
+      "pred_expansion_norm": "lowest bid price",
+      "gold_expansion_norm": "lowest bidder",
+      "exact_match": false
+    }
+  ],
+  "int8_cpu_collapse_note": "PyTorch eager quantize_dynamic(qint8) caused 100% failure (0/7 probes) due to Qwen2.5 outlier activation clipping; resolved by defaulting local CPU inference to FP32 (2.02 tok/s)."
+}

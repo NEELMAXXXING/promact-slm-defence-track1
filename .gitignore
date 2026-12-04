@@ -24,7 +24,14 @@ data/raw/pib_mod/*.json
 
 # Model weights, checkpoints & caches (never commit large weights)
 models/
-outputs/
+outputs/*
+!outputs/benchmark_summary.csv
+!outputs/benchmark_summary.json
+!outputs/loss_curve.png
+!outputs/training_history.json
+!outputs/cpu_benchmark.json
+!outputs/error_analysis.json
+!outputs/error_analysis.md
 checkpoints/
 adapters/
 *.safetensors
