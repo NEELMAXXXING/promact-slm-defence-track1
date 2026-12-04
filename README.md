@@ -3,6 +3,7 @@
 > **Promact Infotech SLM Assignment (Track 1: Defence & Public Sector)**  
 > An offline, air-gapped Small Language Model (`Qwen/Qwen2.5-1.5B-Instruct` + 4-bit QLoRA) for Indian defence procurement terminology disambiguation and zero-hallucination policy summarization.
 
+- **GitHub Repository:** [`NEELMAXXXING/promact-slm-defence-track1`](https://github.com/NEELMAXXXING/promact-slm-defence-track1)
 - **Hugging Face Model (LoRA Adapter + Tokenizer):** [`neeelmaxxing/qwen25-1.5b-mod-slm-lora`](https://huggingface.co/neeelmaxxing/qwen25-1.5b-mod-slm-lora)
 - **Technical Report (`<= 4` pages):** [docs/REPORT.md](docs/REPORT.md)
 - **Model Card (`1` page):** [docs/MODEL_CARD.md](docs/MODEL_CARD.md)
