@@ -5,6 +5,7 @@
 
 - **GitHub Repository:** [`NEELMAXXXING/promact-slm-defence-track1`](https://github.com/NEELMAXXXING/promact-slm-defence-track1)
 - **Hugging Face Model (LoRA Adapter + Tokenizer):** [`neeelmaxxing/qwen25-1.5b-mod-slm-lora`](https://huggingface.co/neeelmaxxing/qwen25-1.5b-mod-slm-lora)
+- **Google Colab Notebook:** [Train & Benchmark Colab T4](https://colab.research.google.com/drive/14QT-wNqGuuewxlBJ5nI5MgiOnRkieICk?usp=sharing)
 - **Technical Report (`<= 4` pages):** [docs/REPORT.md](docs/REPORT.md)
 - **Model Card (`1` page):** [docs/MODEL_CARD.md](docs/MODEL_CARD.md)
 - **Data Provenance & Contamination Proof:** [DATA_SOURCES.md](DATA_SOURCES.md) | [data/processed/contamination_report.txt](data/processed/contamination_report.txt) | [data/processed/labeling_notes.md](data/processed/labeling_notes.md)
